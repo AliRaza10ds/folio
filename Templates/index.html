@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <section id="hero">
+    <div class="hero-container">
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/selfimgforcv.jpg') }}" alt="Ali Raza - Data Scientist">
+        </div>
+        <div class="hero-content">
+            <h1>Ali Raza</h1>
+            <h2>Data Scientist</h2>
+            <p>Aspiring Data Scientist and Data Analyst with hands-on experience in Python, pandas, NumPy, and data visualization tools like Matplotlib, seaborn, and Power-BI. Skilled in machine learning, exploratory data analysis, with a strong understanding of data preprocessing, feature engineering, and model evaluation techniques. Proven ability to work on real-world projects, extract actionable insights, and support data-driven decision-making.</p>
+            <div class="social-links">
+                <a href="https://github.com/AliRaza10ds" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                <a href="mailto:eraliraza010@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+918009744029" class="social-icon"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="skills" class="section">
+        <h2>Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category">
+                <h3>Programming Language</h3>
+                <p>Python, SQL </p>
+            </div>
+            <div class="skill-category">
+                <h3>Libraries and Framework</h3>
+                 <p>Langchain, Pandas, NumPy, Matplotlib, Seaborn, scikit-learn, Tensorflow </p>
+            </div>
+            <div class="skill-category">
+                <h3>Visualisation</h3>
+                <p>Power-BI, Excel, Matplotlib, Seaborn </p>
+            </div>
+            <div class="skill-category">
+                <h3>Generative AI</h3>
+               <p>Proficient in building AI chatbots using langchain with openai models </p>
+            </div>
+            <div class="skill-category">
+                <h3>Machine Learning</h3>
+                <p>Supervised and unsupervised learning, model evaluation and feature engineering </p>
+            </div>
+            <div class="skill-category">
+                <h3>Tools & Platforms</h3>
+                <p>Jupyter Notebook, Google Colab, VS Code</p>
+            </div>
+            <div class="skill-category">
+                <h3>Other Skills</h3>
+               <p>Data cleaning, Exploratory Data Analysis, Data Interpretation </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div class="project-container">
+            {% for project in projects %}
+                <div class="project-card">
+                    <h3>{{ project.name }}</h3>
+                    <p>{{ project.description }}</p>
+                    <div class="project-links">
+                        {% if project.demo_link %}
+                            <a href="{{ project.demo_link }}" target="_blank" class="btn">Demo</a>
+                        {% endif %}
+                        {% if project.source_link %}
+                            <a href="{{ project.source_link }}" target="_blank" class="btn">Source Code</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+    </section> <section id="resume" class="section">
+        <h2>My Resume</h2>
+        <div class="resume-content">
+            <p>You can download my full resume by clicking the button below.</p>
+            <a href="{{ url_for('static', filename='files/resumenew.pdf') }}" class="btn download-btn" download>
+                <i class="fas fa-file-pdf"></i> Download Resume
+            </a>
+        </div>
+    </section>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+
+    <section id="education" class="section">
+        <h2>Education</h2>
+        <div class="education-item">
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p>Kamla Nehru Institute of Physical and Social Sciences, Sultanpur</p>
+            <p class="dates">2022-2026</p>
+        </div>
+        <div class="education-item">
+            <h3>Senior Secondary (Class XII)</h3>
+            <p>Tiny Tots Public Senior Secondary School</p>
+            <p class="dates">2020-2021 </p>
+        </div>
+        <div class="education-item">
+            <h3>Secondary (Class X)</h3>
+            <p>Tiny Tots Public Senior Secondary School</p>
+           <p class="dates">2018-2019</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Contact Me</h2>
+        <p>I'm always open to new opportunities and collaborations. Feel free to reach out!</p>
+        <div class="contact-info">
+           <p><i class="fas fa-envelope"></i> eraliraza010@gmail.com </p>
+            <p><i class="fas fa-phone"></i> +918009744029 </p>
+            <p><i class="fab fa-github"></i> github </p>
+            </div>
+    </section>
+{% endblock %}
