@@ -6,6 +6,12 @@ app = Flask(__name__)
 def home():
     projects = [
         {
+            'name':'Textify',
+            'description':'An AI powered model which is designed to extract text from images. Users can upload any image containing printed or handwritten text and the system automatically identifies and converts the text into editable digital format . The extracted text can further be downloaded , translated into multiple languages.',
+            'demo_link':'https://ocr-1-f7uu.onrender.com',
+            'source_link':'https://github.com/AliRaza10ds/ocr'
+        },
+        {
             'name':'Globe-Talk',
             'description':'Built an AI powered multilingual assistant capable of understanding and responding in multiple languages communication.this assistant can be integrated into chat applications,websites or customer support platforms to break language barriers and enhance global accessibility',
             'demo_link':'https://chatbot-4zqg.onrender.com',
